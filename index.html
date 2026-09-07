@@ -81,7 +81,7 @@
 
 
     <!-- НОВЫЙ SEO ЗАГОЛОВОК -->
-    <title>Калькулятор ангара онлайн: расчет стоимости ЛМК под ключ | МК-Л</title>
+    <title>Калькулятор ангара онлайн: расчет стоимости ЛМК под ключ |</title>
 
     <!-- Каноническая ссылка (Защита от дублей) -->
     <link rel="canonical" href="https://calc-angar.ru/">
@@ -114,8 +114,6 @@
     <script src="js/proj4.js"></script>
     <script src="js/highcharts.js"></script>
     <script src="js/highcharts-more.js"></script>
-    <script src="js/map.js"></script>
-    <script src="js/ru-all-topo.js"></script>
     <script src="js/timeline.js"></script>
     <script src="js/highcharts-3d.js"></script>
     <script src="js/exporting.js"></script>
@@ -1157,7 +1155,6 @@ function init3D() {
         roughness: 0.05, // Гладкое стекло
         transmission: 0.9, // Пропускание света (эффект стекла)
         ior: 1.5, // Индекс преломления
-        thickness: 0.02,
         transparent: true,
         side: THREE.DoubleSide
     });
@@ -3015,129 +3012,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 });
             });
 
-            // ==========================================
-            // ГРАФИК 1: ПРЕИМУЩЕСТВА (HIGHCHARTS RADAR)
-            // ==========================================
-            // Требует подключения js/highcharts-more.js
-            document.addEventListener('DOMContentLoaded', function() {
-                Highcharts.chart('advantagesHighchart', {
-                    chart: {
-                        polar: true, // Включает режим "Паутины"
-                        type: 'line',
-                        backgroundColor: 'transparent',
-                        style: {
-                            fontFamily: "'Inter', sans-serif"
-                        }
-                    },
-                    title: {
-                        text: 'Сравнительный анализ характеристик',
-                        style: {
-                            fontSize: '18px',
-                            fontWeight: '600',
-                            color: '#212121'
-                        }
-                    },
-                    subtitle: {
-                        text: 'Оценка по 100-балльной шкале',
-                        style: {
-                            color: '#546E7A'
-                        }
-                    },
-                    pane: {
-                        size: '80%' // Размер паутины внутри контейнера
-                    },
-                    xAxis: {
-                        categories: [
-                            'Теплоизоляция', 
-                            'Скорость монтажа', 
-                            'Долговечность', 
-                            'Экономичность', 
-                            'Экологичность', 
-                            'Огнестойкость'
-                        ],
-                        tickmarkPlacement: 'on',
-                        lineWidth: 0,
-                        labels: {
-                            style: {
-                                color: '#212121',
-                                fontWeight: '500'
-                            }
-                        }
-                    },
-                    yAxis: {
-                        gridLineInterpolation: 'polygon', // Делает сетку угловатой (как паутина), а не круглой
-                        lineWidth: 0,
-                        min: 0,
-                        max: 100,
-                        tickInterval: 20
-                    },
-                    tooltip: {
-                        shared: true,
-                        pointFormat: '<span style="color:{series.color}">{series.name}: <b>{point.y:,.0f}</b><br/>'
-                    },
-                    legend: {
-                        align: 'center',
-                        verticalAlign: 'bottom',
-                        layout: 'horizontal'
-                    },
-                    series: [{
-                        name: 'Сэндвич-панели МК-Л',
-                        data: [95, 90, 85, 88, 80, 92],
-                        color: '#00796B', // Ваш accent-teal
-                        pointPlacement: 'on',
-                        lineWidth: 2,
-                        marker: {
-                            enabled: true,
-                            symbol: 'circle',
-                            radius: 4
-                        },
-                        fillColor: 'rgba(0, 121, 107, 0.2)',
-                        type: 'area' // Делаем заливку области
-                    }, {
-                        name: 'Традиционные материалы',
-                        data: [70, 50, 75, 60, 70, 65],
-                        color: '#0D47A1', // Ваш primary-blue
-                        pointPlacement: 'on',
-                        lineWidth: 1,
-                        dashStyle: 'LongDash', // Пунктирная линия для сравнения
-                        marker: {
-                            enabled: true,
-                            symbol: 'diamond',
-                            radius: 3
-                        },
-                        fillColor: 'rgba(13, 71, 161, 0.1)',
-                        type: 'area'
-                    }],
-                    responsive: {
-                        rules: [{
-                            condition: {
-                                maxWidth: 500
-                            },
-                            chartOptions: {
-                                pane: {
-                                    size: '65%' // Уменьшаем паутину на мобильных, чтобы влезли подписи
-                                },
-                                legend: {
-                                    itemStyle: {
-                                        fontSize: '10px'
-                                    }
-                                },
-                                xAxis: {
-                                    labels: {
-                                        style: {
-                                            fontSize: '10px' // Уменьшаем шрифт подписей осей
-                                        },
-                                        distance: 10 // Прижимаем подписи ближе к графику
-                                    }
-                                }
-                            }
-                        }]
-                    },
-                    credits: {
-                        enabled: false
-                    }
-                });
-});
 
         // ==========================================
         // ГРАФИК 4: ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ (HIGHCHARTS DUAL AXIS)
@@ -3229,7 +3103,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                         
                         // Добавляем "вердикт"
                         if (index >= 2 && index <= 4) {
-                           s += `<div style="margin-top: 8px; font-size: 11px; color: #00796B; font-weight: 600;">✅ Рекомендовано МК-Л</div>`;
+                           s += `<div style="margin-top: 8px; font-size: 11px; color: #00796B; font-weight: 600;">✅ Рекомендовано </div>`;
                        }
 
                        s += '</div>';
@@ -3279,224 +3153,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 });
 });
 
-// ==========================================
-// КАРТА РОССИИ (С ПОСТОЯННЫМИ ПОДПИСЯМИ)
-// ==========================================
-
-document.addEventListener('DOMContentLoaded', function() {
-    const mapContainer = document.getElementById('russiaMap');
-    if (!mapContainer || typeof russiaTopology === 'undefined') return;
-
-    // Генератор стиля маркера
-    function getTargetMarker(color) {
-        return {
-            symbol: 'circle',
-            radius: 5,
-            fillColor: '#FFFFFF',
-            lineColor: color,
-            lineWidth: 5,
-            states: {
-                hover: {
-                    radius: 7,
-                    lineWidth: 6,
-                    fillColor: '#FFFFFF',
-                    lineColor: color
-                }
-            }
-        };
-    }
-
-    // Генератор стиля текста
-    function getDataLabelsStyle(color) {
-        return {
-            enabled: true,
-            format: '{point.name}',
-            y: -12,
-            style: {
-                fontSize: '12px',
-                fontWeight: 'bold',
-                textOutline: '3px white',
-                color: color
-            },
-            allowOverlap: false
-        };
-    }
-
-// --- ДАННЫЕ (ОБЕЗЛИЧЕННЫЕ И БЕЗОПАСНЫЕ) ---
-    
-    // ЦЕНТРАЛЬНЫЙ ФО (Москва и вокруг)
-    const centralData = [
-        { name: 'Логистический центр, 15 000 м²', lat: 55.5983, lon: 37.255 },
-        { name: 'Складской комплекс класса А', lat: 55.595, lon: 37.108 },
-        { name: 'Производственный парк (2-я очередь)', lat: 56.0825, lon: 37.9128 },
-        { name: 'Распределительный центр, Юг', lat: 55.3789, lon: 37.8614 },
-        { name: 'Склад интернет-магазина, Электросталь', lat: 55.7833, lon: 38.45 },
-        { name: 'Индустриальный парк, Жуковский', lat: 55.5833, lon: 38.1 },
-        { name: 'Логистический парк, Софьино', lat: 55.49, lon: 38.16 },
-        { name: 'Складской комплекс, Истра', lat: 55.9, lon: 36.8333 },
-        { name: 'Производственно-складская база, Чехов', lat: 55.15, lon: 37.4667 },
-        { name: 'Индустриальный парк, Есипово', lat: 56.0825, lon: 37.1128 },
-        { name: 'Складской терминал, Валищево', lat: 55.35, lon: 37.6667 },
-        { name: 'Распределительный центр, Тульская обл.', lat: 54.5167, lon: 37.0833 },
-        { name: 'Производственный цех, Узловая', lat: 53.95, lon: 38.0333 },
-        { name: 'Склад маркетплейса, Рязань', lat: 54.5872, lon: 39.7144 },
-        { name: 'Индустриальный парк, Ворсино', lat: 55.2333, lon: 36.65 },
-        { name: 'Технопарк, Калужская обл.', lat: 54.5667, lon: 36.3667 },
-        { name: 'Логистический хаб, Ярославль', lat: 57.55, lon: 40.0167 },
-        { name: 'Технопарк, Ярославская обл.', lat: 57.575, lon: 39.8633 },
-        { name: 'Складской терминал, Владимирская обл.', lat: 56.0333, lon: 39.9833 },
-        { name: 'РЦ маркетплейса, Владимир', lat: 56.1167, lon: 40.35 },
-        { name: 'Индустриальный парк, Воронеж', lat: 51.5833, lon: 39.2667 },
-        { name: 'Распределительный центр (Ритейл)', lat: 51.8667, lon: 39.3167 },
-        { name: 'Склад маркетплейса, Тверь', lat: 56.8122, lon: 35.8458 },
-        { name: 'Индустриальная зона, Тверь', lat: 56.8, lon: 35.95 },
-        { name: 'Промпарк, Белгородская обл.', lat: 50.6833, lon: 36.5667 },
-        { name: 'ОЭЗ, Липецкая область', lat: 52.55, lon: 39.95 },
-        { name: 'Индустриальный парк, Тамбовская обл.', lat: 52.5833, lon: 41.5 },
-        { name: 'Производственная площадка, Курск', lat: 51.7333, lon: 36.1833 }
-    ];
-
-    // СЕВЕРО-ЗАПАД (Питер и окрестности)
-    const nwData = [
-        { name: 'РЦ маркетплейса, Шушары', lat: 59.8056, lon: 30.3958 },
-        { name: 'Складской комплекс, Парголово', lat: 60.1069, lon: 30.2558 },
-        { name: 'Логистический центр, Бугры', lat: 60.0861, lon: 30.3475 },
-        { name: 'Складской терминал, Лен. область', lat: 59.6738, lon: 30.6821 },
-        { name: 'Индустриальный парк, Горелово', lat: 59.7667, lon: 30.1333 },
-        { name: 'Производственная зона, Федоровское', lat: 59.6667, lon: 30.5667 },
-        { name: 'ОЭЗ, Великий Новгород', lat: 58.5833, lon: 31.2833 },
-        { name: 'Агропромышленный парк', lat: 58.5833, lon: 31.35 },
-        { name: 'ОЭЗ, Псковская область', lat: 57.7833, lon: 28.2333 },
-        { name: 'Производственный комплекс, Псков', lat: 57.8167, lon: 28.3333 },
-        { name: 'РЦ торговой сети, Вологда', lat: 59.22, lon: 39.89 },
-        { name: 'Индустриальный парк, Череповец', lat: 59.1333, lon: 37.9167 }
-    ];
-
-    // ПОВОЛЖЬЕ (Казань, Самара, Уфа)
-    const volgaData = [
-        { name: 'РЦ торговой сети, Н. Новгород', lat: 56.2333, lon: 43.45 },
-        { name: 'Складской комплекс, Кстово', lat: 56.15, lon: 44.2 },
-        { name: 'Индустриальный парк, Татарстан', lat: 55.8333, lon: 48.55 },
-        { name: 'Технополис, Казань', lat: 55.85, lon: 48.8333 },
-        { name: 'ОЭЗ, Елабуга', lat: 55.7667, lon: 52.05 },
-        { name: 'Смарт Сити, Казань', lat: 55.6333, lon: 49.25 },
-        { name: 'Логистический парк, Самара', lat: 53.1167, lon: 50.15 },
-        { name: 'Индустриальный парк, Чапаевск', lat: 52.9667, lon: 49.7167 },
-        { name: 'Логистический центр, Пермь', lat: 57.9, lon: 55.9333 },
-        { name: 'Складской парк, Пермский край', lat: 57.9167, lon: 56.05 },
-        { name: 'СК, Пермь', lat: 57.9333, lon: 56.2667 },
-        { name: 'Индустриальный парк, Уфа', lat: 54.7333, lon: 55.95 },
-        { name: 'Логистический центр, Башкортостан', lat: 54.6333, lon: 55.8833 },
-        { name: 'Индустриальный парк, Уфимский р-н', lat: 54.8333, lon: 56.4167 },
-        { name: 'РЦ маркетплейса, Саратов', lat: 51.5833, lon: 45.9667 },
-        { name: 'Складской комплекс, Саратов', lat: 51.6167, lon: 45.9167 },
-        { name: 'Промпарк, Энгельс', lat: 51.4833, lon: 46.1167 }
-    ];
-
-    // ЮГ (Ростов, Краснодар)
-    const southData = [
-        { name: 'Логистический парк, Ростовская обл.', lat: 47.2667, lon: 39.8667 },
-        { name: 'Индустриальный парк, Новочеркасск', lat: 47.4167, lon: 40.0833 },
-        { name: 'Складской комплекс, Батайск', lat: 47.1333, lon: 39.7333 },
-        { name: 'Логистический центр, Адыгея', lat: 44.9833, lon: 39.0667 },
-        { name: 'Индустриальный парк, Краснодар', lat: 45.0333, lon: 39.15 },
-        { name: 'Складской комплекс, Краснодар', lat: 45.0167, lon: 39.3667 },
-        { name: 'РЦ маркетплейса, Волгоград', lat: 48.7844, lon: 44.3872 },
-        { name: 'Логистический комплекс, Волжский', lat: 48.8167, lon: 44.45 },
-        { name: 'Грузовой терминал, Волгоград', lat: 48.7833, lon: 44.35 },
-        { name: 'ОЭЗ, Астраханская область', lat: 46.4667, lon: 47.9667 },
-        { name: 'Сортировочный центр, Астрахань', lat: 46.3667, lon: 47.9833 },
-        { name: 'Складской комплекс, Астрахань', lat: 46.3167, lon: 48.1 },
-        { name: 'Индустриальный парк, Ставрополь', lat: 45.05, lon: 41.9833 }
-    ];
-
-    Highcharts.mapChart('russiaMap', {
-        chart: {
-            backgroundColor: 'transparent',
-            style: { fontFamily: "'Inter', sans-serif" },
-        },
-        title: {
-            text: 'География объектов МК-Л по регионам',
-            style: { color: '#0D47A1', fontWeight: 'bold' }
-        },
-        mapView: {
-            projection: { name: 'WebMercator' },
-            center: [56, 54],
-            zoom: 4.3
-        },
-        mapNavigation: {
-            enabled: true,
-            enableMouseWheelZoom: true,
-            buttonOptions: { align: 'right' }
-        },
-        legend: {
-            enabled: true,
-            layout: 'horizontal',
-            verticalAlign: 'bottom',
-            itemStyle: { fontSize: '13px', fontWeight: '500' }
-        },
-        // --- ВОЗВРАЩАЕМ ТУЛТИПЫ ---
-        tooltip: {
-            enabled: true,
-            useHTML: true,
-            headerFormat: '',
-            // Показываем цветной кружок и имя объекта
-            pointFormat: '<span style="color:{point.color}">\u25CF</span> <b>{point.name}</b>',
-            backgroundColor: 'rgba(255, 255, 255, 0.95)',
-            borderColor: '#CCCCCC',
-            borderRadius: 6,
-            padding: 8,
-            style: {
-                fontSize: '13px',
-                color: '#333333'
-            }
-        },
-        series: [
-            {
-                name: 'Карта',
-                mapData: russiaTopology,
-                borderColor: '#90A4AE', 
-                borderWidth: 0.8,
-                nullColor: '#F0F2F5',
-                showInLegend: false,
-                states: { hover: { brightness: 0 } }
-            }, 
-            {
-                type: 'mappoint',
-                name: 'Центральный ФО',
-                color: '#1565C0',
-                data: centralData,
-                marker: getTargetMarker('#1565C0'),
-                dataLabels: getDataLabelsStyle('#1565C0')
-            }, 
-            {
-                type: 'mappoint',
-                name: 'Северо-Западный ФО',
-                color: '#00897B',
-                data: nwData,
-                marker: getTargetMarker('#00897B'),
-                dataLabels: getDataLabelsStyle('#00897B')
-            },
-            {
-                type: 'mappoint',
-                name: 'Приволжский ФО',
-                color: '#EF6C00',
-                data: volgaData,
-                marker: getTargetMarker('#EF6C00'),
-                dataLabels: getDataLabelsStyle('#EF6C00')
-            },
-            {
-                type: 'mappoint',
-                name: 'Южный ФО',
-                color: '#D81B60',
-                data: southData,
-                marker: getTargetMarker('#D81B60'),
-                dataLabels: getDataLabelsStyle('#D81B60')
-            }
-        ]
-    });
-});
-
 
         // ==========================================
         // АНИМАЦИЯ ПРИ СКРОЛЛЕ
@@ -3522,12 +3178,12 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(section);
     });
     
-        // ==========================================
+// ==========================================
         // CONSOLE LOG
         // ==========================================
-    console.log('%c🏗️ МК-Л - Быстровозводимые Здания', 'color: #0D47A1; font-size: 20px; font-weight: bold;');
-    console.log('%c10+ лет опыта | 500+ проектов | 5 лет гарантии', 'color: #00796B; font-size: 14px;');
-    console.log('%cСвязаться: grishats@mail.ru | https://t.me/Gringi', 'color: #546E7A; font-size: 12px;');
+    console.log('%c🧮 Calc-Angar.ru | 3D Калькулятор', 'color: #0D47A1; font-size: 20px; font-weight: bold;');
+    console.log('%cИнтерактивный B2B-инструмент для расчета смет | Three.js + Highcharts', 'color: #00796B; font-size: 14px;');
+    console.log('%cПо вопросам рекламы и партнерства: zakaz-angar@inbox.ru', 'color: #EF6C00; font-size: 12px;');
 
 // ==========================================
         // УМНАЯ ШАПКА ДЛЯ МОБИЛЬНЫХ
@@ -3767,7 +3423,7 @@ function openGanttModal() {
             iframe.contentWindow.postMessage({
                 type: 'UPDATE_DATA',
                 projectData: ganttData,
-                projectName: `Строительство здания МК-Л (~${times.totalDays} дней)`
+                projectName: `Строительство здания (~${times.totalDays} дней)`
             }, '*');
         }, 500);
     };
@@ -3897,50 +3553,6 @@ document.getElementById('ganttModal')?.addEventListener('click', function(e) {
     if (e.target.id === 'ganttModal') {
         closeGanttModal();
     }
-});
-</script>
-<script>
-// =====================================================
-// YA FORMS: автозаполнение полей Длина/Ширина/Высота
-// Обновляет src у iframe #order-frame
-// =====================================================
-function updateYandexFormUrl() {
-    // Калькулятор (ползунки)
-    const lengthEl = document.getElementById('input-length');
-    const widthEl  = document.getElementById('input-width');
-    const heightEl = document.getElementById('input-height');
-
-    const lengthVal = lengthEl ? lengthEl.value : '';
-    const widthVal  = widthEl  ? widthEl.value  : '';
-    const heightVal = heightEl ? heightEl.value : '';
-
-    // Поля Яндекс.Формы (integer-вопросы)
-    const yLen = 'answer_integer_9008968806090804'; // длина
-    const yWid = 'answer_integer_9008968806419090'; // ширина
-    const yHei = 'answer_integer_9008968854486612'; // высота
-
-    const baseUrl = 'https://forms.yandex.ru/u/6979351395add5e8c2b46002/';
-
-    const finalUrl = `${baseUrl}?iframe=1`
-        + `&${yLen}=${encodeURIComponent(lengthVal)}`
-        + `&${yWid}=${encodeURIComponent(widthVal)}`
-        + `&${yHei}=${encodeURIComponent(heightVal)}`;
-
-    const iframe = document.getElementById('order-frame');
-    if (iframe && iframe.src !== finalUrl) {
-        iframe.src = finalUrl;
-    }
-}
-
-// Инициализация: чтобы форма сразу получила стартовые значения
-document.addEventListener('DOMContentLoaded', function () {
-    updateYandexFormUrl();
-
-    // Обновление "тут же" при движении ползунков
-    ['input-length', 'input-width', 'input-height'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('input', updateYandexFormUrl);
-    });
 });
 </script>
 </body>
