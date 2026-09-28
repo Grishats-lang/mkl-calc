@@ -10,24 +10,23 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.1/js.cookie.min.js"></script>
 
 <script type="text/javascript">
-    // Функция запуска Метрики (Содержит и загрузчик, и инициализацию)
+    // Функция запуска Метрики (Содержит загрузчик и инициализацию)
     function initCounter() {
-        // 1. Защита: если уже запущено — выходим
+        // Защита: если уже запущено — выходим
         if (window.metrikaStarted) return;
         window.metrikaStarted = true;
 
         console.log("🚀 ЗАГРУЗКА ЯНДЕКС.МЕТРИКИ...");
         
-        // 2. Создаем dataLayer (чтобы не было ошибок)
+        // Создаем dataLayer
         window.dataLayer = window.dataLayer || [];
 
-        // 3. ТОТ САМЫЙ ЗАГРУЗЧИК (Перенесли его СЮДА)
-        // Теперь он сработает только если мы разрешим
+        // ЗАГРУЗЧИК МЕТРИКИ
         (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
         (window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
 
-        // 4. Инициализация (Ваш ID)
+        // Инициализация (Ваш ID)
         ym(105596286, 'init', {
             clickmap: true,
             trackLinks: true,
@@ -37,20 +36,16 @@
         });
     }
 
-    // Основная логика
+    // === ВАЖНО: ЗАПУСКАЕМ МЕТРИКУ СРАЗУ ДЛЯ ВСЕХ ПОСЕТИТЕЛЕЙ ===
+    initCounter();
+
+    // Основная логика визуала баннера
     document.addEventListener('DOMContentLoaded', function() {
         var banner = document.getElementById('cookieBanner');
         var userChoice = Cookies.get('agreement');
 
-        // Проверка при входе
-        if (userChoice === '1') {
-            // Если кука '1' (Согласен) — запускаем
-            initCounter();
-        } else if (userChoice === '0') {
-            // Если кука '0' (Отказ) — ничего не делаем
-            console.log("🛑 Пользователь отказался от слежки. Скрипт не загружен.");
-        } else {
-            // Если куки нет — показываем баннер
+        // Проверка при входе: показываем баннер, если выбора еще не было
+        if (!userChoice) {
             setTimeout(function() {
                 if (banner) banner.classList.add('show');
             }, 1000);
@@ -62,7 +57,7 @@
             acceptBtn.addEventListener('click', function() {
                 if (banner) banner.classList.remove('show');
                 Cookies.set('agreement', '1', { expires: 365 });
-                initCounter(); // <--- Только тут загрузится скрипт
+                console.log("✅ Выбор сохранен (Принято)");
             });
         }
 
@@ -71,13 +66,15 @@
         if (rejectBtn) {
             rejectBtn.addEventListener('click', function() {
                 if (banner) banner.classList.remove('show');
+                // Сохраняем отказ в куки, чтобы баннер больше не вылезал, 
+                // но Метрика всё равно будет работать, так как мы её запустили выше
                 Cookies.set('agreement', '0', { expires: 365 });
-                console.log("🛑 Отказ. Метрика не будет загружена.");
-                // initCounter() НЕ вызываем
+                console.log("🛑 Выбор сохранен (Отклонено, баннер скрыт)");
             });
         }
     });
 </script>
+<noscript><div><img src="https://mc.yandex.ru/watch/105596286" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
 
     <!-- НОВЫЙ SEO ЗАГОЛОВОК -->
