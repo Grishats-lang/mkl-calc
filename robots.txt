@@ -1,14 +1,14 @@
 User-agent: *
-Allow: /css/
-Allow: /js/
-Allow: /img/
+Allow: /mkl-calc/css/
+Allow: /mkl-calc/js/
+Allow: /mkl-calc/img/
 
-Disallow: /policy.html
-Disallow: /gantt.html
-Disallow: /contract.html
-Disallow: /contract.md
-Disallow: /contract-script.js
-Disallow: /contract-styles.css
-Disallow: /yandex_bd867195af4c81fe.html
+Disallow: /mkl-calc/policy.html
+Disallow: /mkl-calc/gantt.html
+Disallow: /mkl-calc/contract.html
+Disallow: /mkl-calc/contract.md
+Disallow: /mkl-calc/contract-script.js
+Disallow: /mkl-calc/contract-styles.css
+Disallow: /mkl-calc/yandex_bd867195af4c81fe.html
 
-Sitemap: https://calc-angar.ru/sitemap.xml
+Sitemap: https://grishats-lang.github.io/mkl-calc/sitemap.xml
